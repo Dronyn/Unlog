@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["748654P79N.fr.dronyn.unlog"],
+        "components": [
+          { "/": "/invite", "comment": "Invitation Jellyfin (secret dans le fragment, jamais envoyé au serveur)" },
+          { "/": "/pair", "comment": "QR code de l'Apple TV (configuration, Match, télécommande)" }
+        ]
+      }
+    ]
+  }
+}
