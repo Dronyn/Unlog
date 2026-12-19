@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlog Beta — Jellyfin player for iPhone, iPad and Apple TV</title>
+<meta name="description" content="Join the Unlog public beta: a native Jellyfin player with Seerr requests, for iPhone, iPad and Apple TV. No tracking, no account.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Unlog — public beta">
+<meta property="og:description" content="A native Jellyfin player with Seerr requests, for iPhone, iPad and Apple TV.">
+<meta property="og:url" content="https://unlog.net/beta.html">
+<style>
+  :root { --bg:#000; --card:#0f0f11; --line:#232326; --text:#f5f5f7; --soft:#d2d2d7; --muted:#8e8e93; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  a { color:var(--text); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  /* top bar */
+  .bar { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+  .brand { font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:14px; color:var(--muted); text-decoration:none; }
+  .lang { display:flex; gap:4px; background:#161618; border:1px solid var(--line); border-radius:999px; padding:3px; }
+  .lang button { all:unset; cursor:pointer; font-size:13px; font-weight:600; padding:5px 12px; border-radius:999px; color:var(--muted); }
+  .lang button[aria-pressed="true"] { background:var(--text); color:#000; }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; padding:56px 0 88px; }
+  .pill { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.04em; border:1px solid #3a3a3c; border-radius:999px; padding:5px 12px; color:var(--soft); }
+  h1 { font-size:clamp(44px, 7vw, 76px); line-height:1.02; letter-spacing:-.035em; margin:20px 0 18px; }
+  .lead { font-size:20px; color:var(--soft); max-width:30em; margin:0 0 32px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px; font-weight:600; text-decoration:none; font-size:17px; }
+  .btn.primary { background:var(--text); color:#000; }
+  .btn.ghost { border:1px solid #3a3a3c; color:var(--text); }
+  .btn.disabled { background:#1c1c1e; color:var(--muted); pointer-events:none; }
+  .req { margin-top:20px; font-size:14px; color:var(--muted); }
+
+  /* monolith */
+  .stage { position:relative; height:440px; display:flex; align-items:flex-end; justify-content:center; }
+  .glow { position:absolute; bottom:26px; width:320px; height:70px; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(255,255,255,.28), rgba(255,255,255,0) 70%); filter:blur(8px); }
+  .slab { position:relative; width:170px; height:360px; margin-bottom:46px; border-radius:22px;
+    background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 45%, rgba(255,255,255,.07));
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 40px 80px rgba(0,0,0,.8); }
+  .slab::after { content:""; position:absolute; inset:14px; border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 60%); }
+  .floor { position:absolute; bottom:44px; width:100%; height:1px; background:linear-gradient(90deg, transparent, #2c2c2e, transparent); }
+
+  /* sections */
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  h2 { font-size:clamp(30px, 4vw, 44px); letter-spacing:-.025em; line-height:1.1; margin:0 0 12px; }
+  .sub { color:var(--muted); margin:0 0 40px; max-width:36em; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px; }
+  .card h3 { margin:0 0 6px; font-size:19px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--soft); font-size:16px; }
+  .card .k { display:block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
+
+  .steps { counter-reset:s; display:grid; gap:12px; max-width:720px; }
+  .step { counter-increment:s; display:flex; gap:18px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; }
+  .step::before { content:counter(s); flex:none; width:30px; height:30px; border-radius:50%; border:1px solid #3a3a3c; display:grid; place-items:center; font-size:14px; font-weight:600; color:var(--soft); }
+  .step p { margin:2px 0 0; color:var(--soft); }
+  .step strong { color:var(--text); }
+
+  .fb { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; }
+  .fb a.card { text-decoration:none; transition:border-color .2s; }
+  .fb a.card:hover { border-color:#48484a; }
+
+  details { border-bottom:1px solid var(--line); padding:16px 0; max-width:760px; }
+  summary { cursor:pointer; font-weight:600; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; float:right; color:var(--muted); }
+  details[open] summary::after { content:"–"; }
+  details p { margin:10px 0 2px; color:var(--soft); }
+
+  footer { border-top:1px solid var(--line); padding:32px 0 56px; color:var(--muted); font-size:14px; }
+  footer nav a { color:var(--muted); margin-right:18px; text-decoration:none; }
+
+  [hidden] { display:none !important; }
+
+  @media (max-width:820px) {
+    .hero { grid-template-columns:1fr; padding:24px 0 56px; gap:16px; }
+    .stage { height:300px; order:-1; }
+    .slab { width:120px; height:250px; }
+    .glow { width:220px; }
+    .grid, .fb { grid-template-columns:1fr; }
+    section { padding:56px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <a class="brand" href="./">Unlog</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="pill" data-i18n="pill">Public beta · free</span>
+      <h1 data-i18n="h1">Your Jellyfin library, done right.</h1>
+      <p class="lead" data-i18n="lead">Unlog is a native player for your own Jellyfin server, with Seerr requests built in. On iPhone, iPad and Apple TV. I'm the developer, and I'm looking for people to break it.</p>
+      <div class="cta">
+        <a class="btn primary" id="tf-btn" href="#" data-i18n="cta">Join the beta on TestFlight</a>
+        <a class="btn ghost" href="#feedback" data-i18n="cta2">How to give feedback</a>
+      </div>
+      <p class="req" data-i18n="req">Requires iOS, iPadOS or tvOS 26 and the free TestFlight app. No server? Try the demo mode.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="floor"></div>
+      <div class="slab"></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section>
+    <h2 data-i18n="f_h">What's inside</h2>
+    <p class="sub" data-i18n="f_sub">Everything is free during the beta, including Premium features.</p>
+    <div class="grid">
+      <div class="card"><span class="k" data-i18n="f1k">Playback</span><h3 data-i18n="f1h">Plays almost anything</h3><p data-i18n="f1p">Native AVPlayer when possible, an MPV engine for MKV and advanced subtitles, server transcoding only as a last resort.</p></div>
+      <div class="card"><span class="k" data-i18n="f2k">Apple TV</span><h3 data-i18n="f2h">Set up from your iPhone</h3><p data-i18n="f2p">A card pops up on your iPhone, like pairing AirPods. Confirm with Face ID and the Apple TV is signed in. No typing.</p></div>
+      <div class="card"><span class="k" data-i18n="f3k">Together</span><h3 data-i18n="f3h">Match</h3><p data-i18n="f3p">Can't decide what to watch? Posters on the TV, everyone votes secretly on their iPhone, up to 8 people, guests welcome.</p></div>
+      <div class="card"><span class="k" data-i18n="f4k">Seerr</span><h3 data-i18n="f4h">Discover and request</h3><p data-i18n="f4p">Unified search, requests by season or in 4K, approvals, and "Because you liked…" recommendations.</p></div>
+      <div class="card"><span class="k" data-i18n="f5k">Anywhere</span><h3 data-i18n="f5h">Home or away</h3><p data-i18n="f5p">Switches between local and remote addresses on its own, adapts quality on the go, and downloads for offline viewing.</p></div>
+      <div class="card"><span class="k" data-i18n="f6k">Privacy</span><h3 data-i18n="f6h">Nothing collected</h3><p data-i18n="f6p">No account, no analytics, no Unlog server. Your data goes to your servers and nowhere else.</p></div>
+    </div>
+  </section>
+
+  <!-- WHAT TO TEST -->
+  <section>
+    <h2 data-i18n="t_h">What I'd love you to test</h2>
+    <p class="sub" data-i18n="t_sub">Ten minutes on any of these helps a lot.</p>
+    <div class="steps">
+      <div class="step"><div><strong data-i18n="t1h">Your weirdest files</strong><p data-i18n="t1p">MKV, PGS or ASS subtitles, multiple audio tracks. Rotate the iPhone during fullscreen playback.</p></div></div>
+      <div class="step"><div><strong data-i18n="t2h">Apple TV setup and Match</strong><p data-i18n="t2p">Set up an Apple TV from your iPhone, then start a Match with a few people on the couch.</p></div></div>
+      <div class="step"><div><strong data-i18n="t3h">Away from home</strong><p data-i18n="t3p">Remote address, mobile data, downloads, and whether progress syncs when you're back online.</p></div></div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <h2 data-i18n="b_h">Tell me what's wrong</h2>
+    <p class="sub" data-i18n="b_sub">Every message is read by me, the person who wrote the code. Bugs, ideas, "this screen is ugly": all welcome.</p>
+    <div class="fb">
+      <div class="card"><span class="k" data-i18n="b1k">Fastest</span><h3 data-i18n="b1h">Screenshot in the app</h3><p data-i18n="b1p">Take a screenshot while using Unlog: TestFlight offers to send it with a comment. Perfect for visual bugs.</p></div>
+      <a class="card" id="gh-card" href="#"><span class="k">GitHub</span><h3 data-i18n="b2h">Open an issue →</h3><p data-i18n="b2p">Bug reports and feature ideas, public, so you can see what's already known.</p></a>
+      <a class="card" id="form-card" href="#"><span class="k" data-i18n="b3k">One minute</span><h3 data-i18n="b3h">Quick form →</h3><p data-i18n="b3p">No account needed. Tell me your setup and what you think.</p></a>
+      <a class="card" href="mailto:contact@unlog.net?subject=Unlog%20beta"><span class="k">Email</span><h3>contact@unlog.net →</h3><p data-i18n="b4p">For anything longer, or anything you'd rather not post publicly.</p></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2 data-i18n="q_h">Questions</h2>
+    <details><summary data-i18n="q1">Is it free?</summary><p data-i18n="a1">The beta is entirely free, Premium included. After launch, everything stays free except hosting a Match and sending invitations, which will be part of an optional Unlog Premium.</p></details>
+    <details><summary data-i18n="q2">Do I need a server?</summary><p data-i18n="a2">To use it for real, yes: your own Jellyfin server, or one a friend gave you access to. Seerr / Jellyseerr is optional. To look around first, pick "Demo mode" on the welcome screen.</p></details>
+    <details><summary data-i18n="q3">Plex? Android?</summary><p data-i18n="a3">No. Unlog is built for Jellyfin, on Apple devices only.</p></details>
+    <details><summary data-i18n="q4">Is this an official Jellyfin app?</summary><p data-i18n="a4">No. Unlog is an independent project. Jellyfin and Seerr are separate projects, not affiliated with Unlog.</p></details>
+    <details><summary data-i18n="q5">What data do you collect?</summary><p><span data-i18n="a5">None. Details in the</span> <a href="privacy.html" id="privacy-link" data-i18n="a5l">privacy policy</a>.</p></details>
+  </section>
+
+  <footer>
+    <nav><a href="./" data-i18n="n1">Home</a><a href="support.html" id="support-link" data-i18n="n2">Support</a><a href="privacy.html" id="privacy-foot" data-i18n="n3">Privacy</a></nav>
+    <p data-i18n="legal">Jellyfin and Seerr are independent projects, not affiliated with Unlog.</p>
+  </footer>
+</div>
+
+<script>
+/* ===== À REMPLIR ===== laisser "" tant que le lien n'existe pas */
+const LINKS = {
+  testflight: "",   // ex. "https://testflight.apple.com/join/XXXXXXXX"
+  github:     "",   // ex. "https://github.com/votrenom/unlog-feedback/issues/new/choose"
+  form:       ""    // ex. "https://tally.so/r/XXXXXX"
+};
+/* ===================== */
+
+const FR = {
+  pill:"Bêta publique · gratuite",
+  h1:"Votre médiathèque Jellyfin, enfin bien faite.",
+  lead:"Unlog est un lecteur natif pour votre propre serveur Jellyfin, avec les demandes Seerr intégrées. Sur iPhone, iPad et Apple TV. Je suis le développeur, et je cherche des gens pour le mettre à l'épreuve.",
+  cta:"Rejoindre la bêta sur TestFlight", cta2:"Donner son avis",
+  req:"iOS, iPadOS ou tvOS 26 et l'app gratuite TestFlight. Pas de serveur ? Essayez le mode démo.",
+  f_h:"Ce qu'il y a dedans", f_sub:"Tout est gratuit pendant la bêta, fonctions Premium comprises.",
+  f1k:"Lecture", f1h:"Lit presque tout", f1p:"AVPlayer natif quand c'est possible, un moteur MPV pour les MKV et les sous-titres avancés, le transcodage serveur seulement en dernier recours.",
+  f2k:"Apple TV", f2h:"Configurée depuis l'iPhone", f2p:"Une carte apparaît sur l'iPhone, comme pour appairer des AirPods. Face ID, et l'Apple TV est connectée. Rien à taper.",
+  f3k:"À plusieurs", f3h:"Match", f3p:"Impossible de choisir ? Les affiches sur la TV, chacun vote en secret sur son iPhone, jusqu'à 8 personnes, invités compris.",
+  f4k:"Seerr", f4h:"Découvrir et demander", f4p:"Recherche unifiée, demandes par saison ou en 4K, validation, et recommandations « Parce que vous avez aimé… ».",
+  f5k:"Partout", f5h:"Chez vous ou ailleurs", f5p:"Bascule seule entre adresse locale et distante, adapte la qualité en déplacement et télécharge pour regarder hors ligne.",
+  f6k:"Confidentialité", f6h:"Rien n'est collecté", f6p:"Pas de compte, pas de statistiques, pas de serveur Unlog. Vos données vont vers vos serveurs, nulle part ailleurs.",
+  t_h:"Ce que j'aimerais que vous testiez", t_sub:"Dix minutes sur un de ces points, ça aide énormément.",
+  t1h:"Vos fichiers les plus tordus", t1p:"MKV, sous-titres PGS ou ASS, plusieurs pistes audio. Tournez l'iPhone pendant la lecture plein écran.",
+  t2h:"Configuration de l'Apple TV et Match", t2p:"Configurez une Apple TV depuis l'iPhone, puis lancez un Match à quelques-uns dans le canapé.",
+  t3h:"Hors de chez vous", t3p:"Adresse distante, données mobiles, téléchargements, et la synchro de la progression au retour en ligne.",
+  b_h:"Dites-moi ce qui cloche", b_sub:"Chaque message est lu par moi, la personne qui a écrit le code. Bugs, idées, « cet écran est moche » : tout est bienvenu.",
+  b1k:"Le plus rapide", b1h:"Capture dans l'app", b1p:"Faites une capture d'écran dans Unlog : TestFlight propose de l'envoyer avec un commentaire. Idéal pour les bugs visuels.",
+  b2h:"Ouvrir une issue →", b2p:"Bugs et idées, en public, pour voir ce qui est déjà connu.",
+  b3k:"Une minute", b3h:"Formulaire rapide →", b3p:"Sans compte. Dites-moi votre configuration et ce que vous en pensez.",
+  b4p:"Pour un retour plus long, ou que vous préférez ne pas publier.",
+  q_h:"Questions",
+  q1:"C'est gratuit ?", a1:"La bêta est entièrement gratuite, Premium compris. Après la sortie, tout reste gratuit sauf héberger un Match et envoyer des invitations, qui feront partie d'un Unlog Premium facultatif.",
+  q2:"Faut-il un serveur ?", a2:"Pour l'utiliser vraiment, oui : votre serveur Jellyfin, ou celui d'un proche qui vous y donne accès. Seerr / Jellyseerr est facultatif. Pour faire le tour d'abord, choisissez « Mode démo » sur l'écran d'accueil.",
+  q3:"Plex ? Android ?", a3:"Non. Unlog est fait pour Jellyfin, uniquement sur les appareils Apple.",
+  q4:"C'est une app officielle Jellyfin ?", a4:"Non. Unlog est un projet indépendant. Jellyfin et Seerr sont des projets distincts, sans lien avec Unlog.",
+  q5:"Quelles données collectez-vous ?", a5:"Aucune. Le détail dans la", a5l:"politique de confidentialité",
+  n1:"Accueil", n2:"Assistance", n3:"Confidentialité",
+  legal:"Jellyfin et Seerr sont des projets indépendants, sans lien avec Unlog.",
+  soon:"Lien TestFlight bientôt disponible"
+};
+
+const EN = {}; document.querySelectorAll("[data-i18n]").forEach(el => EN[el.dataset.i18n] = el.textContent);
+EN.soon = "TestFlight link coming soon";
+
+function apply(lang) {
+  const dict = lang === "fr" ? FR : EN;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === lang));
+  const fr = lang === "fr";
+  document.getElementById("privacy-link").href = fr ? "confidentialite.html" : "privacy.html";
+  document.getElementById("privacy-foot").href = fr ? "confidentialite.html" : "privacy.html";
+  document.getElementById("support-link").href = fr ? "assistance.html" : "support.html";
+  const tf = document.getElementById("tf-btn");
+  if (LINKS.testflight) { tf.href = LINKS.testflight; }
+  else { tf.removeAttribute("href"); tf.classList.replace("primary", "disabled"); tf.textContent = dict.soon; }
+  try { localStorage.setItem("unlog-lang", lang); } catch (e) {}
+}
+
+document.getElementById("gh-card").hidden = !LINKS.github;
+document.getElementById("form-card").hidden = !LINKS.form;
+if (LINKS.github) document.getElementById("gh-card").href = LINKS.github;
+if (LINKS.form) document.getElementById("form-card").href = LINKS.form;
+
+document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => apply(b.dataset.setLang)));
+
+let start = new URLSearchParams(location.search).get("lang");
+if (!start) { try { start = localStorage.getItem("unlog-lang"); } catch (e) {} }
+if (!start) start = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
+apply(start);
+</script>
+</body>
+</html>
