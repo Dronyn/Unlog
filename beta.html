@@ -80,6 +80,20 @@
   footer { border-top:1px solid var(--line); padding:32px 0 56px; color:var(--muted); font-size:14px; }
   footer nav a { color:var(--muted); margin-right:18px; text-decoration:none; }
 
+
+  /* screenshots */
+  .shots { padding:16px 0 72px; }
+  .rail { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 24px 16px; margin:0 -24px; scrollbar-width:none; }
+  .rail::-webkit-scrollbar { display:none; }
+  .rail figure { margin:0; flex:none; scroll-snap-align:start; }
+  .rail img { display:block; border-radius:28px; border:1px solid var(--line); background:#0b0b0c; }
+  .rail.phone img { width:240px; height:auto; }
+  .rail.tv img { width:min(640px, 82vw); height:auto; border-radius:16px; }
+  .rail figcaption { margin-top:10px; font-size:14px; color:var(--muted); max-width:240px; }
+  .rail.tv figcaption { max-width:none; }
+  .shots h3 { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:8px 0 14px; }
+  @media (max-width:820px) { .rail.phone img { width:200px; } .rail figcaption { max-width:200px; } }
+
   [hidden] { display:none !important; }
 
   @media (max-width:820px) {
@@ -120,6 +134,25 @@
       <div class="floor"></div>
       <div class="slab"></div>
     </div>
+  </div>
+
+
+  <!-- SCREENSHOTS (demo mode, fictional data) -->
+  <div class="shots">
+    <h3>iPhone</h3>
+    <div class="rail phone">
+      <figure><img src="shot-iphone-1-home.webp" width="600" height="1304" loading="lazy" alt="Unlog home screen on iPhone"><figcaption data-i18n="c1">Home: featured titles and Continue Watching</figcaption></figure>
+      <figure><img src="shot-iphone-2-detail.webp" width="600" height="1304" loading="lazy" alt="Movie detail page"><figcaption data-i18n="c2">Detail page with cast and versions</figcaption></figure>
+      <figure><img src="shot-iphone-3-appletv-setup.webp" width="600" height="1304" loading="lazy" alt="Apple TV setup card on iPhone"><figcaption data-i18n="c3">Set up an Apple TV from your iPhone</figcaption></figure>
+      <figure><img src="shot-iphone-4-match.webp" width="600" height="1304" loading="lazy" alt="Voting in a Match on iPhone"><figcaption data-i18n="c4">Match: vote secretly on your phone</figcaption></figure>
+    </div>
+    <h3>Apple TV</h3>
+    <div class="rail tv">
+      <figure><img src="shot-tv-1-home.webp" width="1280" height="720" loading="lazy" alt="Unlog home screen on Apple TV"><figcaption data-i18n="c5">Full-screen home on Apple TV</figcaption></figure>
+      <figure><img src="shot-tv-2-match.webp" width="1280" height="720" loading="lazy" alt="Match in progress on Apple TV"><figcaption data-i18n="c6">Match: the TV follows everyone's progress</figcaption></figure>
+      <figure><img src="shot-tv-3-match-result.webp" width="1280" height="720" loading="lazy" alt="Match result on Apple TV"><figcaption data-i18n="c7">It's a match: the pick is revealed</figcaption></figure>
+    </div>
+    <p class="req" data-i18n="cnote">Screenshots from the demo mode, with fictional titles.</p>
   </div>
 
   <!-- FEATURES -->
@@ -175,14 +208,9 @@
   </footer>
 </div>
 
+<script src="links.js"></script>
 <script>
-/* ===== À REMPLIR ===== laisser "" tant que le lien n'existe pas */
-const LINKS = {
-  testflight: "",   // ex. "https://testflight.apple.com/join/XXXXXXXX"
-  github:     "https://github.com/Dronyn/unlog-feedback/issues/new/choose",   // ex. "https://github.com/votrenom/unlog-feedback/issues/new/choose"
-  form:       "https://tally.so/r/ArJOez"    // ex. "https://tally.so/r/XXXXXX"
-};
-/* ===================== */
+const LINKS = Object.assign({ testflight:"", github:"", form:"" }, window.UNLOG_LINKS || {});
 
 const FR = {
   pill:"Bêta publique · gratuite",
@@ -214,6 +242,8 @@ const FR = {
   q5:"Quelles données collectez-vous ?", a5:"Aucune. Le détail dans la", a5l:"politique de confidentialité",
   n1:"Accueil", n2:"Assistance", n3:"Confidentialité",
   legal:"Jellyfin et Seerr sont des projets indépendants, sans lien avec Unlog.",
+  c1:"Accueil : titres à la une et « Continuer »", c2:"Fiche avec casting et versions", c3:"Configurer une Apple TV depuis l'iPhone", c4:"Match : votez en secret sur votre téléphone",
+  c5:"Accueil plein écran sur Apple TV", c6:"Match : la TV suit la progression de chacun", c7:"C'est un match : le titre est révélé", cnote:"Captures du mode démo, avec des titres fictifs.",
   soon:"Lien TestFlight bientôt disponible"
 };
 
