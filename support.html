@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlog — Support</title>
+<meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="fr" href="assistance.html">
+<style>
+  :root { --bg:#000; --card:#111113; --line:#232326; --text:#f5f5f7; --muted:#a1a1a6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:56px 24px 80px; }
+  header { margin-bottom:32px; }
+  .brand { font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-decoration:none; }
+  h1 { font-size:40px; line-height:1.1; letter-spacing:-.02em; margin:12px 0 8px; }
+  h2 { font-size:22px; letter-spacing:-.01em; margin:40px 0 12px; }
+  p { color:#d2d2d7; }
+  a { color:var(--text); }
+  .contact { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px 24px; margin:24px 0; }
+  .btn { display:inline-block; margin-top:8px; padding:10px 20px; border-radius:999px; background:var(--text); color:#000; text-decoration:none; font-weight:600; }
+  details { border-bottom:1px solid var(--line); padding:14px 0; }
+  summary { cursor:pointer; font-weight:600; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; float:right; color:var(--muted); }
+  details[open] summary::after { content:"–"; }
+  details p { margin:10px 0 4px; }
+  hr { border:0; border-top:1px solid var(--line); margin:56px 0 32px; }
+  footer { color:var(--muted); font-size:14px; }
+  nav a { color:var(--muted); margin-right:16px; font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="./">Unlog</a>
+  <h1>Support</h1>
+  <p>Unlog is a player for your Jellyfin media library, with discovery and requests through Seerr / Jellyseerr, on iPhone, iPad and Apple TV. · <a href="assistance.html">Français</a></p>
+</header>
+
+<div class="contact">
+  <strong>Need help?</strong>
+  <p>Email us with your device, its iOS or tvOS version, and your Unlog version (Settings → About).</p>
+  <a class="btn" href="mailto:contact@unlog.net?subject=Unlog%20support">Contact us</a>
+</div>
+
+<h2>Frequently asked questions</h2>
+
+<details>
+  <summary>Do I need a server?</summary>
+  <p>Yes. Unlog provides no content: it plays the library on your own Jellyfin server, or on one a friend or relative has given you access to. Seerr / Jellyseerr is optional and lets you discover and request movies and shows.</p>
+</details>
+
+<details>
+  <summary>How do I connect to my server?</summary>
+  <p>On first launch, enter your Jellyfin server address and your credentials. You can add both a local and a remote address: Unlog switches between them automatically depending on where you are.</p>
+</details>
+
+<details>
+  <summary>How do I set up an Apple TV from my iPhone?</summary>
+  <p>Open Unlog on the Apple TV and keep your iPhone nearby, on the same network. A card appears on the iPhone: confirm with Face ID or Touch ID and the Apple TV is signed in, no password typing. You can also start it from Settings → Apple TV. Quick Connect must be enabled on your Jellyfin server.</p>
+</details>
+
+<details>
+  <summary>What is Match?</summary>
+  <p>A way to choose what to watch together. The Apple TV shows posters and everyone votes secretly on their iPhone, up to 8 people, guests without an account included. The pick is revealed at the end. Joining a Match is free; hosting one is part of Unlog Premium.</p>
+</details>
+
+<details>
+  <summary>How do I invite someone to my server?</summary>
+  <p>If you administer the server, create an invitation in Unlog and send it as a link or QR code. Your guest opens it and Unlog sets everything up for them. This feature is part of Unlog Premium.</p>
+</details>
+
+<details>
+  <summary>What does Unlog Premium include?</summary>
+  <p>Hosting a Match and inviting people. Everything else is free. One purchase works on iPhone, iPad and Apple TV signed in with the same Apple Account, and Family Sharing is supported.</p>
+</details>
+
+<details>
+  <summary>How do I restore my purchases?</summary>
+  <p>On a new device, open Unlog Premium in the app's settings and tap “Restore Purchases” while signed in with the same Apple Account. For a refund, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+</details>
+
+<details>
+  <summary>A video doesn't play correctly.</summary>
+  <p>Unlog plays common formats natively and uses a second engine for others (MKV, advanced subtitles…). As a last resort, it asks the server to convert the video. If a file still causes trouble, email us with its format and its audio and subtitle tracks.</p>
+</details>
+
+<details>
+  <summary>Do downloads work on Apple TV?</summary>
+  <p>No, offline downloads are available on iPhone and iPad. Playback progress syncs with your server when you're back online.</p>
+</details>
+
+<details>
+  <summary>Is my data collected?</summary>
+  <p>No. Unlog has no account and no server, and collects no data. See the <a href="privacy.html">Privacy Policy</a>.</p>
+</details>
+
+<hr>
+<footer>
+  <nav><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="assistance.html">Français</a></nav>
+  <p>Jellyfin and Seerr are independent projects, not affiliated with Unlog.</p>
+</footer>
+</main>
+</body>
+</html>
