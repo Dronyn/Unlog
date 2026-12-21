@@ -1,0 +1,21 @@
+#EXTM3U
+# Unlog demo playlist, for testing IPTV playback. Unlog provides no channels or content.
+# Live: Apple HLS sample streams (developer.apple.com).
+# Movies and series: Blender Foundation open movies, CC BY (studio.blender.org).
+#   Tears of Steel (2012) © Blender Foundation, CC BY 3.0
+#   Elephants Dream (2006) © Blender Foundation, CC BY 2.5
+#   Caminandes (2013-2016) © Blender Foundation, CC BY 3.0
+#EXTINF:-1 tvg-id="demo.hls1" tvg-chno="1" group-title="Test streams",Test Stream 1
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8
+#EXTINF:-1 tvg-id="demo.hls2" tvg-chno="2" group-title="Test streams",Test Stream 2
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8
+#EXTINF:-1 tvg-logo="https://unlog.net/demo/tears-of-steel.jpg" group-title="Open movies",Tears of Steel (2012)
+https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
+#EXTINF:-1 tvg-logo="https://unlog.net/demo/elephants-dream.jpg" group-title="Open movies",Elephants Dream (2006)
+https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov
+#EXTINF:-1 tvg-logo="https://unlog.net/demo/caminandes.jpg" group-title="Open series",Caminandes S01E01 Llama Drama
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
+#EXTINF:-1 tvg-logo="https://unlog.net/demo/caminandes.jpg" group-title="Open series",Caminandes S01E02 Gran Dillama
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
+#EXTINF:-1 tvg-logo="https://unlog.net/demo/caminandes.jpg" group-title="Open series",Caminandes S01E03 Llamigos
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
