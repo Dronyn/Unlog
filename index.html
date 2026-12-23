@@ -1,32 +1,39 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-title-en="Unlog — Apps for iPhone, iPad and Apple TV">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unlog</title>
+<title>Unlog — Apps pour iPhone, iPad et Apple TV</title>
+<meta name="description" content="Les apps d'Unlog pour iPhone, iPad et Apple TV. Apps by Unlog for iPhone, iPad and Apple TV.">
 <meta name="color-scheme" content="dark">
-<style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#000; color:#f5f5f7;
-    font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
-  main { max-width:560px; padding:48px 24px; text-align:center; }
-  h1 { font-size:56px; letter-spacing:-.03em; margin:0 0 8px; }
-  p { color:#a1a1a6; margin:0 0 32px; }
-  a { display:inline-block; margin:6px; padding:10px 20px; border-radius:999px; border:1px solid #3a3a3c; color:#f5f5f7; text-decoration:none; }
-  small { display:block; margin-top:40px; color:#6e6e73; font-size:13px; }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/lang.js"></script>
 </head>
 <body>
-<main>
-  <h1>Unlog</h1>
-  <p>Votre médiathèque Jellyfin sur iPhone, iPad et Apple TV.<br>Your Jellyfin library on iPhone, iPad and Apple TV.</p>
-  <a href="beta.html" style="background:#f5f5f7;color:#000;border-color:#f5f5f7;font-weight:600">Bêta / Beta</a>
-  <br>
-  <a href="assistance.html">Assistance</a>
-  <a href="confidentialite.html">Confidentialité</a>
-  <br>
-  <a href="support.html">Support</a>
-  <a href="privacy.html">Privacy</a>
-  <small>Unlog est une application indépendante, non affiliée à Jellyfin ni à Seerr, et non approuvée par eux. Unlog ne fournit, n'héberge et n'indexe aucun contenu : il lit uniquement vos propres serveurs et sources.<br>Unlog is an independent app. It is not affiliated with, or endorsed by, Jellyfin or Seerr. Unlog does not provide, host or index any content: it only plays your own servers and sources.</small>
+<main class="wide">
+<div class="bar"><a class="brand" href="./">Unlog</a><div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr">FR</button><button type="button" data-set-lang="en">EN</button></div></div>
+<div class="intro">
+<h1><span class="fr">Des apps soignées pour vos appareils Apple.</span><span class="en" lang="en">Carefully made apps for your Apple devices.</span></h1>
+<p><span class="fr">Des apps natives pour iPhone, iPad et Apple TV. Sans publicité et sans pistage.</span><span class="en" lang="en">Native apps for iPhone, iPad and Apple TV. No ads, no tracking.</span></p>
+</div>
+<div class="apps">
+<article class="app">
+<div class="top"><img class="icon" src="assets/app.webp" width="84" height="84" alt=""><span class="tag"><span class="fr">Bêta publique</span><span class="en" lang="en">Public beta</span></span></div>
+<h2>Unlog</h2>
+<p><span class="fr">Votre médiathèque Jellyfin sur iPhone, iPad et Apple TV.</span><span class="en" lang="en">Your Jellyfin library on iPhone, iPad and Apple TV.</span></p>
+<div class="links"><a class="btn" href="lucarno/"><span class="fr">Découvrir</span><span class="en" lang="en">Learn more</span></a><a class="fr" href="assistance.html">Assistance</a><a class="en" lang="en" href="support.html">Support</a><a class="fr" href="confidentialite.html">Confidentialité</a><a class="en" lang="en" href="privacy.html">Privacy</a></div>
+</article>
+<article class="app">
+<div class="top"><img class="icon" src="assets/colis.webp" width="84" height="84" alt=""><span class="tag"><span class="fr">Bientôt</span><span class="en" lang="en">Coming soon</span></span></div>
+<h2>Colis</h2>
+<p><span class="fr">Vos livraisons d'un coup d'œil, sur l'écran d'accueil, l'écran verrouillé et la Dynamic Island. Pour iPhone.</span><span class="en" lang="en">Your deliveries at a glance, on the Home Screen, the Lock Screen and the Dynamic Island. For iPhone.</span></p>
+<div class="links"><a class="btn" href="colis/"><span class="fr">Découvrir</span><span class="en" lang="en">Learn more</span></a><a class="fr" href="colis/assistance.html">Assistance</a><a class="en" lang="en" href="colis/support.html">Support</a><a class="fr" href="colis/confidentialite.html">Confidentialité</a><a class="en" lang="en" href="colis/privacy.html">Privacy</a></div>
+</article>
+</div>
+<footer>
+<p>Contact<span class="fr"> :</span><span class="en" lang="en">:</span> <a href="mailto:contact@unlog.net">contact@unlog.net</a></p>
+<p><span class="fr">Unlog, l'app, est indépendante, non affiliée à Jellyfin ni à Seerr, et non approuvée par eux. Elle ne fournit, n'héberge et n'indexe aucun contenu : elle lit uniquement vos propres serveurs et sources.</span><span class="en" lang="en">Unlog, the app, is independent. It is not affiliated with, or endorsed by, Jellyfin or Seerr. It does not provide, host or index any content: it only plays your own servers and sources.</span></p>
+</footer>
 </main>
 </body>
 </html>
