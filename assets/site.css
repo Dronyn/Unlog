@@ -40,3 +40,9 @@ footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); co
 footer nav { display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a, footer p { color:var(--muted); }
 @media (max-width:760px) { .apps { grid-template-columns:1fr; } .intro { padding:56px 0 48px; } .hero, .doc { padding-top:40px; } }
+.app.full { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; }
+.app.full > div { display:flex; flex-direction:column; }
+.app.full .shot { margin:0; }
+.phones { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:24px 0 0; }
+.phones .shot { margin:0; }
+@media (max-width:760px) { .app.full { grid-template-columns:1fr; } .phones { gap:8px; } }
