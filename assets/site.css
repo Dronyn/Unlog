@@ -46,3 +46,19 @@ footer a, footer p { color:var(--muted); }
 .phones { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:24px 0 0; }
 .phones .shot { margin:0; }
 @media (max-width:760px) { .app.full { grid-template-columns:1fr; } .phones { gap:8px; } }
+.app.lead { grid-template-columns:2fr 3fr; padding:36px; }
+.app.lead h2 { font-size:clamp(34px, 4.5vw, 48px); }
+.app.lead p { font-size:19px; }
+.archive { margin-top:40px; }
+.archive summary { display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border:1px solid var(--line); border-radius:20px; cursor:pointer; list-style:none; }
+.archive summary::-webkit-details-marker { display:none; }
+.archive summary::after { content:""; width:8px; height:8px; margin:-4px 4px 0 0; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.archive[open] summary::after { margin-top:4px; transform:rotate(225deg); }
+.archive summary h2 { font-size:18px; margin:0; color:var(--soft); }
+.archive > p { color:var(--muted); margin:20px 0; }
+.archive .app { padding:24px; }
+.archive .icon { width:56px; height:56px; }
+.archive .app h2 { font-size:22px; margin-top:18px; }
+.archive .app p { font-size:16px; margin-bottom:18px; }
+@media (max-width:760px) { .app.lead { grid-template-columns:1fr; padding:28px; } }
+.archive > .note { font-size:14px; margin-bottom:0; }
