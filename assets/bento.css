@@ -91,9 +91,11 @@ main.max { max-width:1288px; padding:24px 44px 64px; }
   .swipe .phones { gap:8px; }
   .home .tile { padding:0; }
   .home .body { padding:16px 18px 20px; }
-  .home .name { gap:12px; margin-bottom:8px; }
-  .home .name .icon { width:44px; height:44px; }
-  .home .name h2 { font-size:20px; margin:0; white-space:nowrap; }
+  .home .name { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin-bottom:12px; }
+  .home .name .icon { grid-row:1 / 3; }
+  .home .name .tag { justify-self:start; }
+  .home .name .icon { width:54px; height:54px; }
+  .home .name h2 { font-size:21px; line-height:1.2; margin:0; }
   .home .name .tag { font-size:12px; padding:2px 9px; }
   .home .body p { font-size:16px; margin-bottom:14px; }
   .max footer { margin-top:36px; }
