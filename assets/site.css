@@ -62,3 +62,11 @@ footer a, footer p { color:var(--muted); }
 .archive .app p { font-size:16px; margin-bottom:18px; }
 @media (max-width:760px) { .app.lead { grid-template-columns:1fr; padding:28px; } }
 .archive > .note { font-size:14px; margin-bottom:0; }
+.next { background:var(--card); border:1px solid var(--line); border-radius:28px; padding:28px; margin:32px 0 0; }
+.next h2 { font-size:26px; margin:0 0 8px; }
+.next p { margin:0 0 12px; }
+.next ul { margin:0 0 16px; }
+.next .meta { font-size:14px; }
+.duo { display:grid; grid-template-columns:1280fr 429fr; gap:12px; align-items:center; margin:16px 0 0; }
+.duo .shot { margin:0; border-radius:12px; }
+@media (max-width:760px) { .duo { grid-template-columns:1fr 1fr; } .duo .shot:nth-child(odd) { grid-column:1 / -1; } .duo .shot:nth-child(even) { order:1; } }
