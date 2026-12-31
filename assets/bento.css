@@ -114,3 +114,12 @@ main.max { max-width:1288px; padding:24px 44px 64px; }
 .devices { display:flex; flex-wrap:wrap; gap:8px 18px; list-style:none; margin:0 0 16px; padding:0; }
 .home .devices li { display:flex; align-items:center; gap:7px; margin:0; font-size:15px; font-weight:600; line-height:1.3; }
 .devices svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Accueil : trois jeux */
+@media (min-width:1021px) {
+  .home .tile { grid-column:span 4; }
+  .home .body { padding:22px 22px 24px; }
+  .home .name { flex-wrap:wrap; gap:10px 14px; }
+  .home .name h2 { font-size:26px; }
+  .home .devices { gap:8px 12px; }
+}
