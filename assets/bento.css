@@ -34,6 +34,8 @@ main.max { max-width:1288px; padding:24px 44px 64px; }
 .head p { font-size:19px; margin:0; max-width:42em; }
 .max > .meta { margin:16px 4px 20px; }
 .crop { aspect-ratio:600/720; object-fit:cover; object-position:50% 40%; }
+.tile.side > .tall { flex:0 0 220px; }
+.head .tag { display:inline-block; margin-bottom:14px; }
 .max .intro p { max-width:42em; }
 
 /* Accueil : deux grandes cases côte à côte */
@@ -100,3 +102,10 @@ main.max { max-width:1288px; padding:24px 44px 64px; }
   .home .body p { font-size:16px; margin-bottom:14px; }
   .max footer { margin-top:36px; }
 }
+/* Affiche haute à côté de son texte, à toutes les tailles */
+@media (max-width:1020px) {
+  .bento .tile.row.side { flex-direction:row; align-items:center; gap:16px; }
+  .bento .tile.side > div { flex:1; margin:0; }
+  .bento .tile.side > .tall { flex:0 0 130px; margin:0; }
+}
+@media (max-width:760px) { .bento .tile.side > .tall { flex-basis:106px; } }
