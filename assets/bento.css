@@ -109,3 +109,4 @@ main.max { max-width:1288px; padding:24px 44px 64px; }
   .bento .tile.side > .tall { flex:0 0 130px; margin:0; }
 }
 @media (max-width:760px) { .bento .tile.side > .tall { flex-basis:106px; } }
+.split .under { font-size:15px; color:var(--muted); margin:14px 0 0; }
